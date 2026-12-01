@@ -1,17 +1,17 @@
-import React, { act } from 'react';
-import { createRoot } from 'react-dom/client';
-import CustomRoutesTab from './CustomRoutesTab';
-import useGetMe from 'hooks/useGetMe';
-import { useTenantRoutes } from 'features/TenantRoutes/Provider';
-import { saveConfig } from 'features/TenantRoutes/service';
-import { Modal } from 'antd';
-jest.mock('hooks/useGetMe', () => ({ __esModule: true, default: jest.fn() }));
-jest.mock('features/TenantRoutes/Provider', () => ({
+import React, { act } from "react";
+import { createRoot } from "react-dom/client";
+import CustomRoutesTab from "./CustomRoutesTab";
+import useGetMe from "hooks/useGetMe";
+import { useTenantRoutes } from "features/TenantRoutes/Provider";
+import { saveConfig } from "features/TenantRoutes/service";
+import { Modal } from "antd";
+jest.mock("hooks/useGetMe", () => ({ __esModule: true, default: jest.fn() }));
+jest.mock("features/TenantRoutes/Provider", () => ({
   useTenantRoutes: jest.fn(),
 }));
-jest.mock('features/TenantRoutes/service', () => ({ saveConfig: jest.fn() }));
-jest.mock('antd', () => {
-  const React = require('react');
+jest.mock("features/TenantRoutes/service", () => ({ saveConfig: jest.fn() }));
+jest.mock("antd", () => {
+  const React = require("react");
   const Form = ({ children }) => <div>{children}</div>;
   Form.Item = ({ children }) => children;
   Form.useForm = () => [
@@ -52,25 +52,25 @@ const configured = {
   revision: 3,
   remotes: [
     {
-      id: 'hatenko',
-      scope: 'hatenko',
-      remoteEntry: 'https://example.com/remoteEntry.js',
+      id: "hatenko",
+      scope: "hatenko",
+      remoteEntry: "https://example.com/remoteEntry.js",
     },
   ],
   routes: [
     {
-      route: '/material/bom',
-      remoteId: 'hatenko',
-      module: 'ProductionOrders',
+      route: "/material/bom",
+      remoteId: "hatenko",
+      module: "ProductionOrders",
       enabled: true,
     },
   ],
 };
-test('reset requires confirmation then saves empty configuration with the current revision; normal users cannot reset', async () => {
+test("reset requires confirmation then saves empty configuration with the current revision; normal users cannot reset", async () => {
   global.IS_REACT_ACT_ENVIRONMENT = true;
   const refresh = jest.fn();
   useTenantRoutes.mockReturnValue({
-    status: 'ready',
+    status: "ready",
     config: configured,
     refresh,
   });
@@ -83,14 +83,15 @@ test('reset requires confirmation then saves empty configuration with the curren
   });
   saveConfig.mockClear();
   Modal.confirm.mockClear();
-  const container = document.createElement('div'),
+  const container = document.createElement("div"),
     root = createRoot(container);
+  const mountPage = root.render.bind(root);
   try {
-    await act(async () => root.render(<CustomRoutesTab />));
-    expect(container.textContent).not.toContain('Thêm cấu hình mẫu');
+    await act(async () => mountPage(<CustomRoutesTab />));
+    expect(container.textContent).not.toContain("Thêm cấu hình mẫu");
     await act(async () =>
-      Array.from(container.querySelectorAll('button'))
-        .find((b) => b.textContent === 'Xoá cấu hình')
+      Array.from(container.querySelectorAll("button"))
+        .find((b) => b.textContent === "Xoá cấu hình")
         .click(),
     );
     expect(saveConfig).not.toHaveBeenCalled();
@@ -102,9 +103,9 @@ test('reset requires confirmation then saves empty configuration with the curren
     });
     expect(refresh).toHaveBeenCalled();
     useGetMe.mockReturnValue({ user: { bizId: 5 }, hasRole: () => false });
-    await act(async () => root.render(<CustomRoutesTab />));
-    expect(container.textContent).not.toContain('Xoá cấu hình');
-    expect(container.textContent).not.toContain('Lưu cấu hình');
+    await act(async () => mountPage(<CustomRoutesTab />));
+    expect(container.textContent).not.toContain("Xoá cấu hình");
+    expect(container.textContent).not.toContain("Lưu cấu hình");
   } finally {
     await act(async () => root.unmount());
     delete global.IS_REACT_ACT_ENVIRONMENT;

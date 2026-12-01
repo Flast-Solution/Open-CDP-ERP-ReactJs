@@ -1,37 +1,55 @@
 # Open-Cdp-Client
 
+## Chạy FE bằng Vite
+
+Yêu cầu Node `^20.19.0 || >=22.12.0` (đã thử Node20.20.0), npm theo package-lock.json.
+
+```sh
+npm ci
+npm start          # http://localhost:3200
+npm test           # Jest độc lập
+npm run lint
+npm run build      # output: build/
+```
+
+`npm run preview` xem bản build local; dừng dev trước vì cùng cổng3200. CRACO/React Scripts đã được gỡ. Xem [chi tiết migration và kiểm chứng](docs/VITE-MIGRATION.md).
+
 <img src="https://img.shields.io/badge/Version-7.0-blue" alt="Version"> <img src="https://img.shields.io/badge/License-MIT-005530" alt="Version">
 
-Dự án Open-Cdp được phát triển và duy trì bởi đội ngũ: Công ty Cổ Phần Flast-Solution 
+Dự án Open-Cdp được phát triển và duy trì bởi đội ngũ: Công ty Cổ Phần Flast-Solution
 (FS) [https://flast.vn].
 
 1. Phân hệ Marketing: Thu thập dữ liệu từ nhiều nguồn khác nhau, tự động chia dữ liệu cho các kinh doanh theo nguyên tắc cân bằng.
 
 2. Phân hệ bán hàng: Khi có dự liệu đã thu thập từ trước đó.
+
 - Kinh doanh tạo cơ hội bán hàng, báo giá đơn hàng online
 - Nhập thông tin thanh toán
 - Kế toán duyệt tiền
 - Đơn hàng được thành lập
 
-3. Phân hệ sản xuất, điều phối đơn hàng:<br/> 
-Với những doanh nghiệp cần điều phối quá trình sản xuất từ các nhà cung cấp khác thì sử dụng chức năng này để điều đơn cho các nhà cung cấp, theo dõi tiến độ sản xuất.
+3. Phân hệ sản xuất, điều phối đơn hàng:<br/>
+   Với những doanh nghiệp cần điều phối quá trình sản xuất từ các nhà cung cấp khác thì sử dụng chức năng này để điều đơn cho các nhà cung cấp, theo dõi tiến độ sản xuất.
 
-4. Phân hệ kho vận: 
+4. Phân hệ kho vận:
+
 - Quản lý kho
 - Nhập kho
 - Giao hàng
 
 5. Phân hệ chăm sóc khách hàng Trước - Trong - Sau bán hàng:
+
 - Chăm sóc khách hàng trước bán cho các dữ liệu 7 ngày không ra cơ hội
 - Chăm sóc khách hàng 3 ngày từ cơ hội mà chưa ra đơn
 - Chăm sóc khách hàng sau khi khách nhận được hàng và đơn hàng hoàn thành
 - Đưa ra số liệu về hiệu quả của CSKH trong việc gia tăng doanh số
 
 6. Phân hệ dự án và công việc của từng cá nhân trong dự án: <br/>
+
 - Chức năng được phát triên như một app nhắn tin, giúp doanh nghiệp lưu vết, tương tác với khách hàng thời gian thực.
 - Lưu trữ File - Follow dự án
 
-## Các Báo Cáo Marketting - Sale - Điều phối sản xuất - Kho vận - CSKH ##
+## Các Báo Cáo Marketting - Sale - Điều phối sản xuất - Kho vận - CSKH
 
 <p align="center">
   <img src="public/img/newfeed-1.png" />
@@ -74,7 +92,7 @@ Với những doanh nghiệp cần điều phối quá trình sản xuất từ 
   Quan trọng hơn nữa là dữ liệu là của doanh nghiệp quản lý
 </details>
 
-## Lĩnh vực áp dụng ##
+## Lĩnh vực áp dụng
 
 - Bán lẻ thời trang, điện tử ...
 - Siêu thị mini
@@ -86,10 +104,11 @@ Với những doanh nghiệp cần điều phối quá trình sản xuất từ 
 - Quản lý tiến độ sản xuất
 - Quản lý Nhà thuốc
 
-## Lời kết ##
+## Lời kết
 
 Flast-Solution luôn tích cực tham gia đóng góp cho sự nghiệp phát triển Công nghệ Thông tin của đất nước nói chung và của SMB nói riêng. <br/>
 Hướng tới đóng góp tích cực vào quá trình chuyển đối số của doanh nghiệp theo "Phương Châm" Nhanh - Hiệu quả - Tiết Kiệm.
 
-## Đội ngũ phát triển ##
+## Đội ngũ phát triển
+
 HuuNV, TrungThanh, QuangDuc, Minh3N, duongtmfs
