@@ -1,0 +1,1 @@
+import{j as r}from"./index-hB9URiZK.js";const n=()=>r.jsx(r.Fragment,{}),i=({title:t,data:e})=>{const{listProvince:s,record:o}=e;return r.jsx("div",{children:r.jsx(n,{title:t,listProvince:s,data:o})})};export{i as default};

@@ -1,0 +1,1 @@
+import{r as n,j as a}from"./index-hB9URiZK.js";import{I as g}from"./index-DYMXEsDO.js";const c=({src:t,fallbackSrc:r="/img/image_not_found.png",...s})=>{const[o,m]=n.useState(t),e=()=>{o!==r&&m(r)};return a.jsx(g,{src:o,onError:e,...s})};export{c as C};

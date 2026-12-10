@@ -1,0 +1,1 @@
+import{j as t}from"./index-hB9URiZK.js";import{F as i,e as l}from"./FormSelectInfinite-CLkeBv02.js";const u=({name:e="assigneeId",valueProp:s="id",...r})=>t.jsx(i,{useGetAllQuery:l,name:e,valueProp:s,titleProp:"fullName",searchKey:"fullName",filterField:"id",...r});export{u as F};

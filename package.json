@@ -7,7 +7,6 @@
     "@ant-design/icons": "^6.0.0",
     "@ant-design/plots": "^1.2.6",
     "@asseinfo/react-kanban": "^2.2.0",
-    "@craco/craco": "^6.4.5",
     "@emoji-mart/data": "^1.1.1",
     "@emoji-mart/react": "^1.1.0",
     "@fullcalendar/core": "^6.1.19",
@@ -18,15 +17,12 @@
     "@fullcalendar/timegrid": "^6.1.19",
     "antd": "^5.21.5",
     "axios": "^0.27.2",
-    "craco-antd": "^2.0.0",
-    "craco-less": "^2.0.0",
     "dayjs": "^1.11.13",
     "dynamic-antd-theme": "^0.8.7",
     "emoji-mart": "^5.4.0",
     "history": "^5.3.0",
     "i18next": "^21.9.1",
     "jodit-react": "^5.2.31",
-    "less-loader": "^11.0.0",
     "lodash": "^4.17.21",
     "moment": "^2.29.4",
     "query-string": "^7.1.1",
@@ -42,8 +38,8 @@
     "vn-num2words": "^1.0.4"
   },
   "scripts": {
-    "start": "craco start",
-    "build": "cross-env GENERATE_SOURCEMAP=false craco build"
+    "start": "vite --host 0.0.0.0",
+    "build": "vite build"
   },
   "resolutions": {
     "strip-ansi": "6.0.0"
@@ -67,6 +63,8 @@
     ]
   },
   "devDependencies": {
-    "cross-env": "^10.1.0"
+    "@vitejs/plugin-react": "^4.3.4",
+    "less": "^4.2.1",
+    "vite": "^5.4.11"
   }
 }

@@ -1,0 +1,1 @@
+import{R as s,ab as n,S as i}from"./index-hB9URiZK.js";const d={async findId(a){const{data:e,errorCode:r,message:t}=await s.Get("/user/find-id",{id:a});return r===i?[null,e]:[t,null]},async mapId2Name(a=[]){let e=await s.GetAsList("/user/list-name-id",{ids:a});return n(e)?{}:Object.fromEntries(e.map(r=>[r.id,r.name]))}};export{d as U};

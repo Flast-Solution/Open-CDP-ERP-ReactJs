@@ -1,0 +1,1 @@
+import{r as s,b as r}from"./index-hB9URiZK.js";const c=t=>{s.useEffect(()=>{t()},[])},a=function(t,u=[]){const e=r.useRef(!1);s.useEffect(()=>()=>{e.current=!1},[]),s.useEffect(()=>{if(!e.current)e.current=!0;else return t()},u)};function o(t,u=[]){s.useEffect(()=>{let e=!0;return(async()=>{await t(e)})(),()=>{e=!1}},u)}export{c as a,a as b,o as u};

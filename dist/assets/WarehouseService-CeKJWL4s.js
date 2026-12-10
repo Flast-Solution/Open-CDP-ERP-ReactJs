@@ -1,0 +1,1 @@
+import{R as r,aT as s}from"./index-hB9URiZK.js";const u={allStatus:[],empty(){this.allStatus=[]},async fetch(e={}){const{data:t,errorCode:a}=await r.Get("/warehouse/fetch",e);return a!==s?{embedded:[],page:{}}:t}};export{u as W};

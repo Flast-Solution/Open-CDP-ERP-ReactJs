@@ -1,0 +1,1 @@
+import{j as t,B as m}from"./index-hB9URiZK.js";const r=({marginTop:s=20,text:e,...i})=>t.jsx("div",{style:{marginTop:s},children:t.jsx(m,{className:"btn-next",type:"primary",htmlType:"submit",...i,children:e})});export{r as B};
